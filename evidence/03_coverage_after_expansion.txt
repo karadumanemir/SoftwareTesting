@@ -1,0 +1,23 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\emirk\OneDrive\Desktop\Software Testing\Bookstore_Student_Starter\bookstore_project
+plugins: cov-7.1.0
+collected 76 items
+
+tests\test_orders.py ......................                              [ 28%]
+tests\test_pricing.py .................................................. [ 94%]
+..                                                                       [ 97%]
+tests\test_starter.py ..                                                 [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.0-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore\__init__.py       0      0      0      0   100%
+bookstore\orders.py        27      0     10      0   100%
+bookstore\pricing.py       23      0     16      0   100%
+-------------------------------------------------------------------
+TOTAL                      50      0     26      0   100%
+Coverage XML written to file coverage.xml
+============================= 76 passed in 0.20s ==============================
