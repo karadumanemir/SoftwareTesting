@@ -1,0 +1,48 @@
+﻿$ python --version
+Python 3.14.0
+
+$ python -m pip install -r requirements.txt --no-index
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: pytest<9,>=8 in c:\users\emirk\appdata\local\programs\python\python314\lib\site-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pytest-cov<8,>=5 in c:\users\emirk\appdata\local\programs\python\python314\lib\site-packages (from -r requirements.txt (line 2)) (7.1.0)
+Requirement already satisfied: colorama>=0.4 in c:\users\emirk\appdata\local\programs\python\python314\lib\site-packages (from pytest<9,>=8->-r requirements.txt (line 1)) (0.4.6)
+Requirement already satisfied: iniconfig>=1 in c:\users\emirk\appdata\local\programs\python\python314\lib\site-packages (from pytest<9,>=8->-r requirements.txt (line 1)) (2.3.1)
+Requirement already satisfied: packaging>=20 in c:\users\emirk\appdata\local\programs\python\python314\lib\site-packages (from pytest<9,>=8->-r requirements.txt (line 1)) (26.4)
+Requirement already satisfied: pluggy<2,>=1.5 in c:\users\emirk\appdata\local\programs\python\python314\lib\site-packages (from pytest<9,>=8->-r requirements.txt (line 1)) (1.7.0)
+Requirement already satisfied: pygments>=2.7.2 in c:\users\emirk\appdata\local\programs\python\python314\lib\site-packages (from pytest<9,>=8->-r requirements.txt (line 1)) (2.21.0)
+Requirement already satisfied: coverage>=7.10.6 in c:\users\emirk\appdata\local\programs\python\python314\lib\site-packages (from coverage[toml]>=7.10.6->pytest-cov<8,>=5->-r requirements.txt (line 2)) (7.18.0)
+
+$ python -m pytest -v
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\emirk\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\emirk\OneDrive\Desktop\Software Testing\Bookstore_Student_Starter\bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 2 items
+
+tests/test_starter.py::test_standard_shipping PASSED                     [ 50%]
+tests/test_starter.py::test_order_reduces_stock PASSED                   [100%]
+
+============================== 2 passed in 0.03s ==============================
+
+$ python -m pytest --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\emirk\OneDrive\Desktop\Software Testing\Bookstore_Student_Starter\bookstore_project
+plugins: cov-7.1.0
+collected 2 items
+
+tests\test_starter.py ..                                                 [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.0-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore\__init__.py       0      0      0      0   100%
+bookstore\orders.py        27     12     10      3    49%   11, 13, 15, 23-26, 29-33
+bookstore\pricing.py       23      8     16      8    59%   3, 5, 7, 9, 15, 17, 19, 21
+-------------------------------------------------------------------
+TOTAL                      50     20     26     11    54%
+Coverage XML written to file coverage.xml
+============================== 2 passed in 0.13s ==============================
