@@ -253,3 +253,16 @@ def test_cancel_already_cancelled_order_raises_value_error_and_no_double_restock
 
     assert shop.orders["O-CC"]["status"] == "CANCELLED"
     assert shop.stock["BOOK-A"] == 5
+
+
+def test_bookstore_defensively_copies_initial_stock_dict():
+    """REQ-O1, REQ-O2 | Mutation-driven Isolation Test: Bookstore must isolate internal stock from caller dict."""
+    caller_stock = {"BOOK-A": 5}
+    store = Bookstore(caller_stock)
+
+    store.place("O-ISO", "BOOK-A", 2, 1000)
+    assert store.stock["BOOK-A"] == 3
+    assert caller_stock["BOOK-A"] == 5
+
+    caller_stock["BOOK-A"] = 999
+    assert store.stock["BOOK-A"] == 3
