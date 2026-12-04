@@ -1,0 +1,47 @@
+=== FLAKY & ORDER-DEPENDENT TEST EXPERIMENT (PHASE C2) ===
+
+--- PART 1: BEFORE REPAIR (Non-deterministic random test, 10 runs) ---
+Command: python -m pytest evidence/flaky_demo/test_flaky_before.py -k test_random_quantity_order_flaky -q --tb=line
+Run  1: [PASS] 1 passed, 2 deselected in 0.02s
+Run  2: [PASS] 1 passed, 2 deselected in 0.02s
+Run  3: [PASS] 1 passed, 2 deselected in 0.01s
+Run  4: [PASS] 1 passed, 2 deselected in 0.02s
+Run  5: [PASS] 1 passed, 2 deselected in 0.02s
+Run  6: [PASS] 1 passed, 2 deselected in 0.02s
+Run  7: [PASS] 1 passed, 2 deselected in 0.02s
+Run  8: [FAIL] 1 failed, 2 deselected in 0.02s
+Run  9: [PASS] 1 passed, 2 deselected in 0.02s
+Run 10: [PASS] 1 passed, 2 deselected in 0.02s
+Summary (random flaky test, 10 runs): 9/10 PASSED, 1/10 FAILED
+
+--- PART 2: BEFORE REPAIR (Order-dependent shared-state test: isolated vs sequential) ---
+Isolated run (step2 only): [PASS] 1 passed in 0.01s
+Sequential run (step1 then step2): [FAIL] 1 failed, 1 passed, 1 deselected in 0.02s
+
+--- PART 3: BEFORE REPAIR (Full test_flaky_before.py, 10 runs) ---
+Command: python -m pytest evidence/flaky_demo/test_flaky_before.py -q --tb=line
+Run  1: [FAIL] 1 failed, 2 passed in 0.02s
+Run  2: [FAIL] 2 failed, 1 passed in 0.02s
+Run  3: [FAIL] 1 failed, 2 passed in 0.02s
+Run  4: [FAIL] 1 failed, 2 passed in 0.02s
+Run  5: [FAIL] 2 failed, 1 passed in 0.02s
+Run  6: [FAIL] 2 failed, 1 passed in 0.02s
+Run  7: [FAIL] 1 failed, 2 passed in 0.02s
+Run  8: [FAIL] 1 failed, 2 passed in 0.04s
+Run  9: [FAIL] 1 failed, 2 passed in 0.02s
+Run 10: [FAIL] 1 failed, 2 passed in 0.02s
+Summary (full before file, 10 runs): 0/10 PASSED, 10/10 FAILED
+
+--- PART 4: AFTER REPAIR (Full test_flaky_after.py, 10 runs) ---
+Command: python -m pytest evidence/flaky_demo/test_flaky_after.py -q --tb=line
+Run  1: [PASS] 6 passed in 0.03s
+Run  2: [PASS] 6 passed in 0.02s
+Run  3: [PASS] 6 passed in 0.02s
+Run  4: [PASS] 6 passed in 0.02s
+Run  5: [PASS] 6 passed in 0.02s
+Run  6: [PASS] 6 passed in 0.02s
+Run  7: [PASS] 6 passed in 0.04s
+Run  8: [PASS] 6 passed in 0.02s
+Run  9: [PASS] 6 passed in 0.02s
+Run 10: [PASS] 6 passed in 0.02s
+Summary (full after file, 10 runs): 10/10 PASSED, 0/10 FAILED
